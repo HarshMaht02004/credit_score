@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculate My AltScore — AltScore</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+</head>
+<body class="score-page">
+
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">Alt<span>Score</span></a>
+    <div class="nav-links">
+      <a href="index.html">← Back to Home</a>
+    </div>
+  </nav>
+
+  <div class="calculator-layout">
+
+    <!-- LEFT: FORM -->
+    <div class="form-panel">
+      <div class="form-header">
+        <div class="section-label">Score Calculator</div>
+        <h2>Tell us about your finances</h2>
+        <p>Answer honestly — this tool helps you understand your behavioural financial health.</p>
+      </div>
+
+      <form id="scoreForm">
+
+        <!-- SECTION 1 -->
+        <div class="form-section">
+          <div class="form-section-header">
+            <span class="fs-icon">⚡</span>
+            <span>UPI & Digital Transactions</span>
+            <span class="fs-weight">20%</span>
+          </div>
+          <div class="form-group">
+            <label>Average monthly UPI transactions (count)</label>
+            <input type="range" id="upiCount" min="0" max="200" value="50" step="5" oninput="showVal(this,'upiCountVal')"/>
+            <div class="range-row"><span>0</span><strong id="upiCountVal">50</strong><span>200+</span></div>
+          </div>
+          <div class="form-group">
+            <label>Average monthly UPI spend (₹)</label>
+            <select id="upiSpend">
+              <option value="1">Below ₹5,000</option>
+              <option value="2">₹5,000 – ₹20,000</option>
+              <option value="3" selected>₹20,000 – ₹75,000</option>
+              <option value="4">₹75,000 – ₹2,00,000</option>
+              <option value="5">Above ₹2,00,000</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Transaction consistency (months active in last 12)</label>
+            <input type="range" id="upiConsistency" min="0" max="12" value="10" oninput="showVal(this,'upiConsVal')"/>
+            <div class="range-row"><span>0</span><strong id="upiConsVal">10</strong><span>12</span></div>
+          </div>
+        </div>
+
+        <!-- SECTION 2 -->
+        <div class="form-section">
+          <div class="form-section-header">
+            <span class="fs-icon">📋</span>
+            <span>GST Compliance</span>
+            <span class="fs-weight">18%</span>
+          </div>
+          <div class="form-group">
+            <label>Are you GST registered?</label>
+            <div class="radio-group" id="gstReg">
+              <label class="radio-opt"><input type="radio" name="gstReg" value="no" checked/> No / Not Applicable</label>
+              <label class="radio-opt"><input type="radio" name="gstReg" value="yes"/> Yes</label>
+            </div>
+          </div>
+          <div class="gst-details hidden" id="gstDetails">
+            <div class="form-group">
+              <label>GST filing punctuality (last 12 returns)</label>
+              <select id="gstPunctuality">
+                <option value="1">Filed less than 50% on time</option>
+                <option value="2">Filed 50–75% on time</option>
+                <option value="3" selected>Filed 75–90% on time</option>
+                <option value="4">Always on time</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Annual GST turnover</label>
+              <select id="gstTurnover">
+                <option value="1">Below ₹20 lakh</option>
+                <option value="2">₹20 – ₹75 lakh</option>
+                <option value="3" selected>₹75 lakh – ₹5 crore</option>
+                <option value="4">Above ₹5 crore</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 3 -->
+        <div class="form-section">
+          <div class="form-section-header">
+            <span class="fs-icon">🏠</span>
+            <span>Utility & Bill Payments</span>
+            <span class="fs-weight">16%</span>
+          </div>
+          <div class="form-group">
+            <label>Electricity bill — payment behaviour</label>
+            <select id="electricity">
+              <option value="1">Often late / missed</option>
+              <option value="2">Occasionally late</option>
+              <option value="3" selected>Always on time</option>
+              <option value="4">Always early / autopay</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Mobile / broadband bills — payment behaviour</label>
+            <select id="telecom">
+              <option value="1">Often late / missed</option>
+              <option value="2">Occasionally late</option>
+              <option value="3" selected>Always on time</option>
+              <option value="4">Always early / autopay</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Rent payment mode</label>
+            <select id="rent">
+              <option value="1">Cash only</option>
+              <option value="2">Mixed cash and digital</option>
+              <option value="3" selected>Digital (UPI / bank transfer)</option>
+              <option value="4">Own property</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- SECTION 4 -->
+        <div class="form-section">
+          <div class="form-section-header">
+            <span class="fs-icon">💰</span>
+            <span>Savings & Investments</span>
+            <span class="fs-weight">14%</span>
+          </div>
+          <div class="form-group">
+            <label>Monthly savings rate (% of income)</label>
+            <input type="range" id="savingsRate" min="0" max="60" value="20" step="5" oninput="showVal(this,'savingsVal','%')"/>
+            <div class="range-row"><span>0%</span><strong id="savingsVal">20%</strong><span>60%+</span></div>
+          </div>
+          <div class="form-group">
+            <label>Active SIP investments?</label>
+            <select id="sip">
+              <option value="1">No</option>
+              <option value="2">Irregular / paused</option>
+              <option value="3" selected>1–2 active SIPs</option>
+              <option value="4">3+ active SIPs, never missed</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Fixed Deposits / Recurring Deposits?</label>
+            <select id="fd">
+              <option value="1">None</option>
+              <option value="2" selected>Some (broken before maturity)</option>
+              <option value="3">Hold to maturity</option>
+              <option value="4">Multiple FDs held to maturity</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- SECTION 5 -->
+        <div class="form-section">
+          <div class="form-section-header">
+            <span class="fs-icon">🛒</span>
+            <span>Spending Behaviour</span>
+            <span class="fs-weight">12%</span>
+          </div>
+          <div class="form-group">
+            <label>Month-end account balance trend</label>
+            <select id="monthEnd">
+              <option value="1">Account often goes near zero</option>
+              <option value="2">Varies widely month-to-month</option>
+              <option value="3" selected>Usually keeps a buffer</option>
+              <option value="4">Consistently maintains 1+ month salary</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Essential vs discretionary spending ratio</label>
+            <select id="spendRatio">
+              <option value="1">Mostly discretionary (&gt;60%)</option>
+              <option value="2">Balanced (40–60% discretionary)</option>
+              <option value="3" selected>Mostly essential (20–40% discretionary)</option>
+              <option value="4">Highly controlled (&lt;20% discretionary)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- SECTION 6 -->
+        <div class="form-section">
+          <div class="form-section-header">
+            <span class="fs-icon">📈</span>
+            <span>Income Stability</span>
+            <span class="fs-weight">10%</span>
+          </div>
+          <div class="form-group">
+            <label>Employment / income type</label>
+            <select id="incomeType">
+              <option value="2">Freelancer / gig worker (irregular)</option>
+              <option value="3">Self-employed / business owner</option>
+              <option value="3" selected>Salaried private sector</option>
+              <option value="4">Salaried government / PSU</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Income growth over last 2 years</label>
+            <select id="incomeGrowth">
+              <option value="1">Declined significantly</option>
+              <option value="2">Flat / marginal change</option>
+              <option value="3" selected>Grown 10–30%</option>
+              <option value="4">Grown 30%+</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- SECTION 7 -->
+        <div class="form-section">
+          <div class="form-section-header">
+            <span class="fs-icon">🏛️</span>
+            <span>Tax Compliance</span>
+            <span class="fs-weight">6%</span>
+          </div>
+          <div class="form-group">
+            <label>ITR filing history</label>
+            <select id="itr">
+              <option value="1">Never filed</option>
+              <option value="2">Filed irregularly</option>
+              <option value="3" selected>Filed most years on time</option>
+              <option value="4">Always filed on time, all years</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- SECTION 8 -->
+        <div class="form-section">
+          <div class="form-section-header">
+            <span class="fs-icon">🔗</span>
+            <span>Digital Footprint</span>
+            <span class="fs-weight">4%</span>
+          </div>
+          <div class="form-group">
+            <label>Number of active bank accounts</label>
+            <select id="bankAccounts">
+              <option value="2">1 account</option>
+              <option value="3" selected>2–3 accounts</option>
+              <option value="4">4+ accounts (salary + savings + investments)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Account vintage (oldest account age)</label>
+            <select id="vintage">
+              <option value="1">Less than 1 year</option>
+              <option value="2">1–3 years</option>
+              <option value="3" selected>3–7 years</option>
+              <option value="4">7+ years</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="button" class="btn-primary btn-lg btn-full" onclick="calculateScore()">
+          Generate My AltScore →
+        </button>
+
+      </form>
+    </div>
+
+    <!-- RIGHT: RESULT -->
+    <div class="result-panel" id="resultPanel">
+      <div class="result-placeholder" id="resultPlaceholder">
+        <div class="rp-icon">📊</div>
+        <p>Fill in the form and click <strong>Generate My AltScore</strong> to see your results.</p>
+      </div>
+
+      <div class="result-content hidden" id="resultContent">
+        <div class="result-score-ring">
+          <svg viewBox="0 0 220 220" class="ring-svg" id="ringSvg">
+            <circle cx="110" cy="110" r="90" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="16"/>
+            <circle cx="110" cy="110" r="90" fill="none" stroke="url(#rGrad)" stroke-width="16"
+              stroke-dasharray="565" stroke-dashoffset="565" stroke-linecap="round" id="ringProgress"
+              style="transform:rotate(-90deg);transform-origin:110px 110px;transition:stroke-dashoffset 1.5s cubic-bezier(0.34,1.56,0.64,1)"/>
+            <defs>
+              <linearGradient id="rGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#00d2ff"/>
+                <stop offset="100%" stop-color="#a8ff78"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="ring-center">
+            <div class="ring-score" id="ringScore">—</div>
+            <div class="ring-label">AltScore</div>
+          </div>
+        </div>
+
+        <div class="result-band" id="resultBand">
+          <div class="band-dot" id="bandDot"></div>
+          <div class="band-text">
+            <div class="band-title" id="bandTitle">—</div>
+            <div class="band-desc" id="bandDesc">—</div>
+          </div>
+        </div>
+
+        <div class="result-breakdown">
+          <div class="rb-title">Score Breakdown</div>
+          <div id="breakdownBars"></div>
+        </div>
+
+        <div class="result-tips" id="resultTips">
+          <div class="rt-title">💡 Top Improvements</div>
+          <ul id="tipsList"></ul>
+        </div>
+
+        <button class="btn-ghost btn-full" onclick="resetForm()">← Recalculate</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="calculator.js"></script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AltScore — Financial Identity Beyond Credit History</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-logo">Alt<span>Score</span></div>
+    <div class="nav-links">
+      <a href="#how">How It Works</a>
+      <a href="score.html" class="btn-nav">Get My Score →</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-content">
+      <div class="hero-tag">India's First Behaviour-Based Credit Score</div>
+      <h1 class="hero-title">
+        Your finances,<br />
+        <em>redefined.</em>
+      </h1>
+      <p class="hero-sub">
+        No loan history? No problem. AltScore evaluates you on how you actually live —
+        daily transactions, GST compliance, UPI behaviour, utility payments, and more.
+      </p>
+      <div class="hero-cta">
+        <a href="score.html" class="btn-primary">Calculate My AltScore</a>
+        <a href="#how" class="btn-ghost">See the model ↓</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">8</span><span class="stat-label">Data Dimensions</span></div>
+        <div class="stat"><span class="stat-num">300–900</span><span class="stat-label">Score Range</span></div>
+        <div class="stat"><span class="stat-num">2 min</span><span class="stat-label">To Generate</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="score-preview">
+        <div class="sp-ring">
+          <svg viewBox="0 0 200 200" class="sp-svg">
+            <circle cx="100" cy="100" r="80" fill="none" stroke="#1a1a2e" stroke-width="12"/>
+            <circle cx="100" cy="100" r="80" fill="none" stroke="url(#scoreGrad)" stroke-width="12"
+              stroke-dasharray="400 503" stroke-dashoffset="-50" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#00d2ff"/>
+                <stop offset="100%" stop-color="#a8ff78"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="sp-score">
+            <div class="sp-num" id="heroScore">752</div>
+            <div class="sp-label">AltScore</div>
+          </div>
+        </div>
+        <div class="sp-bars">
+          <div class="sp-bar-row"><span>UPI Transactions</span><div class="sp-bar"><div style="width:88%"></div></div><span>88</span></div>
+          <div class="sp-bar-row"><span>GST Compliance</span><div class="sp-bar"><div style="width:92%"></div></div><span>92</span></div>
+          <div class="sp-bar-row"><span>Utility Payments</span><div class="sp-bar"><div style="width:75%"></div></div><span>75</span></div>
+          <div class="sp-bar-row"><span>Savings Rate</span><div class="sp-bar"><div style="width:64%"></div></div><span>64</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how" id="how">
+    <div class="section-label">The Model</div>
+    <h2>What goes into your score</h2>
+    <p class="section-sub">Eight weighted dimensions paint a full picture of financial health — no loan history required.</p>
+
+    <div class="pillars">
+      <div class="pillar" data-weight="20">
+        <div class="pillar-icon">⚡</div>
+        <div class="pillar-name">UPI / Digital Transactions</div>
+        <div class="pillar-weight">20%</div>
+        <p>Frequency, consistency, and average transaction value across UPI, NEFT, and IMPS payments.</p>
+      </div>
+      <div class="pillar" data-weight="18">
+        <div class="pillar-icon">📋</div>
+        <div class="pillar-name">GST Compliance</div>
+        <div class="pillar-weight">18%</div>
+        <p>Timely GST filing, ITC utilisation, and turnover growth for self-employed and business owners.</p>
+      </div>
+      <div class="pillar" data-weight="16">
+        <div class="pillar-icon">🏠</div>
+        <div class="pillar-name">Utility & Bill Payments</div>
+        <div class="pillar-weight">16%</div>
+        <p>Electricity, water, broadband, mobile — payment regularity and zero late-payment record.</p>
+      </div>
+      <div class="pillar" data-weight="14">
+        <div class="pillar-icon">💰</div>
+        <div class="pillar-name">Savings & Investment</div>
+        <div class="pillar-weight">14%</div>
+        <p>Monthly savings rate, SIP continuity, FD holdings, and mutual fund investment history.</p>
+      </div>
+      <div class="pillar" data-weight="12">
+        <div class="pillar-icon">🛒</div>
+        <div class="pillar-name">Spending Behaviour</div>
+        <div class="pillar-weight">12%</div>
+        <p>Essential vs discretionary ratio, month-end balance, and absence of overdraft patterns.</p>
+      </div>
+      <div class="pillar" data-weight="10">
+        <div class="pillar-icon">📈</div>
+        <div class="pillar-name">Income Stability</div>
+        <div class="pillar-weight">10%</div>
+        <p>Regularity of salary or business credits, income growth trend, and seasonal volatility.</p>
+      </div>
+      <div class="pillar" data-weight="6">
+        <div class="pillar-icon">🏛️</div>
+        <div class="pillar-name">Tax Compliance</div>
+        <div class="pillar-weight">6%</div>
+        <p>ITR filing history, advance tax payments, and TDS compliance for salaried and self-employed.</p>
+      </div>
+      <div class="pillar" data-weight="4">
+        <div class="pillar-icon">🔗</div>
+        <div class="pillar-name">Digital Footprint</div>
+        <div class="pillar-weight">4%</div>
+        <p>Account vintage, number of active financial accounts, and e-commerce purchase history.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCORE BANDS -->
+  <section class="bands">
+    <div class="section-label">Score Bands</div>
+    <h2>What your score means</h2>
+    <div class="band-cards">
+      <div class="band-card" style="--c:#ef4444">
+        <div class="band-range">300–499</div>
+        <div class="band-name">Needs Attention</div>
+        <p>Irregular transactions, missed payments, or low GST compliance. Work on consistency.</p>
+      </div>
+      <div class="band-card" style="--c:#f97316">
+        <div class="band-range">500–599</div>
+        <div class="band-name">Fair</div>
+        <p>Some positive signals but room to improve savings rate and payment regularity.</p>
+      </div>
+      <div class="band-card" style="--c:#eab308">
+        <div class="band-range">600–699</div>
+        <div class="band-name">Good</div>
+        <p>Reliable transaction history and reasonable compliance. A solid foundation.</p>
+      </div>
+      <div class="band-card" style="--c:#22c55e">
+        <div class="band-range">700–799</div>
+        <div class="band-name">Very Good</div>
+        <p>Strong digital footprint, consistent savings, and excellent payment behaviour.</p>
+      </div>
+      <div class="band-card" style="--c:#00d2ff">
+        <div class="band-range">800–900</div>
+        <div class="band-name">Exceptional</div>
+        <p>Top-tier financial behaviour across all dimensions. Maximum lending confidence.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FOOTER -->
+  <section class="cta-section">
+    <h2>Ready to discover your AltScore?</h2>
+    <p>Takes 2 minutes. No credit history needed.</p>
+    <a href="score.html" class="btn-primary btn-lg">Get My AltScore →</a>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-logo">Alt<span>Score</span></div>
+    <p class="footer-note">⚠️ This is a demonstration tool. AltScore is not a licensed credit bureau. Scores are for illustrative purposes only.</p>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
